@@ -1,0 +1,683 @@
+@import "tailwindcss";
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+:root {
+  --background: #f6f3e5;
+  --foreground: #723c1a;
+  --accent-gold: #c6a75e;
+  --hover-accent: #5a2e16;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent-gold: var(--accent-gold);
+  --color-hover-accent: var(--hover-accent);
+  --font-headline: 'Playfair Display', serif;
+  --font-subheadline: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #f6f3e5;
+    --foreground: #723c1a;
+  }
+}
+
+html {
+  overflow-x: hidden;
+  /* Enable smooth scrolling */
+  scroll-behavior: smooth;
+  /* Improve scroll performance */
+  -webkit-overflow-scrolling: touch;
+  /* Prevent white flash */
+  background: #f6f3e5;
+}
+
+body {
+  overflow-x: hidden;
+  background: #f6f3e5 !important;
+  color: #723c1a;
+  font-family: Arial, Helvetica, sans-serif;
+  /* Optimize rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+/* Smooth transitions for interactive elements */
+button, a, .group {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Optimize images for performance */
+img, div[style*="backgroundImage"] {
+  /* Use GPU for image rendering */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  /* Reduce paint areas */
+  contain: content;
+}
+
+/* Toast animation */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s ease-out forwards;
+}
+
+/* Slow spin animation for best seller badge */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* Shimmer animation for NEW badge */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+}
+
+/* ========================
+   MOBILE RESPONSIVE UTILITIES
+   ======================== */
+
+/* Touch-friendly tap targets for mobile */
+@media (max-width: 768px) {
+  /* Ensure minimum touch target size */
+  button, 
+  a, 
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Improve scroll on mobile */
+  .mobile-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  /* Prevent horizontal overflow */
+  .no-overflow {
+    overflow-x: hidden;
+  }
+  
+  /* Better image handling on mobile */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Responsive text utilities */
+@media (max-width: 640px) {
+  .text-responsive {
+    font-size: clamp(0.875rem, 2vw, 1rem);
+  }
+  
+  .heading-responsive {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+}
+
+/* Extra small breakpoint for very small phones (320px-375px) */
+@media (max-width: 380px) {
+  .text-xs-phone {
+    font-size: 0.75rem;
+  }
+  
+  .text-sm-phone {
+    font-size: 0.875rem;
+  }
+  
+  .gap-phone-2 {
+    gap: 0.5rem;
+  }
+  
+  .gap-phone-3 {
+    gap: 0.75rem;
+  }
+  
+  .p-phone-2 {
+    padding: 0.5rem;
+  }
+  
+  .p-phone-3 {
+    padding: 0.75rem;
+  }
+}
+
+/* Responsive spacing utilities */
+@media (max-width: 768px) {
+  .p-mobile-4 { padding: 1rem; }
+  .p-mobile-6 { padding: 1.5rem; }
+  .px-mobile-4 { padding-left: 1rem; padding-right: 1rem; }
+  .px-mobile-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .py-mobile-4 { padding-top: 1rem; padding-bottom: 1rem; }
+  .py-mobile-8 { padding-top: 2rem; padding-bottom: 2rem; }
+  
+  .gap-mobile-2 { gap: 0.5rem; }
+  .gap-mobile-4 { gap: 1rem; }
+  .gap-mobile-6 { gap: 1.5rem; }
+  
+  .m-auto-mobile { margin-left: auto; margin-right: auto; }
+  .mb-mobile-4 { margin-bottom: 1rem; }
+  .mb-mobile-6 { margin-bottom: 1.5rem; }
+  .mt-mobile-4 { margin-top: 1rem; }
+  .mt-mobile-6 { margin-top: 1.5rem; }
+}
+
+/* Responsive grid utilities */
+@media (max-width: 640px) {
+  .grid-cols-1-mobile {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-cols-2-mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Hide on mobile */
+@media (max-width: 768px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+}
+
+/* Show on mobile only */
+@media (min-width: 769px) {
+  .show-on-mobile-only {
+    display: none !important;
+  }
+}
+
+/* Responsive width utilities */
+@media (max-width: 768px) {
+  .w-full-mobile {
+    width: 100% !important;
+  }
+  
+  .max-w-full-mobile {
+    max-width: 100% !important;
+  }
+}
+
+/* Aspect ratio helpers for responsive images */
+.aspect-mobile-square {
+  aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 640px) {
+  .sm\:aspect-mobile-square {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* Responsive flex utilities */
+@media (max-width: 768px) {
+  .flex-col-mobile {
+    flex-direction: column;
+  }
+  
+  .flex-wrap-mobile {
+    flex-wrap: wrap;
+  }
+  
+  .items-center-mobile {
+    align-items: center;
+  }
+  
+  .justify-center-mobile {
+    justify-content: center;
+  }
+  
+  .justify-between-mobile {
+    justify-content: space-between;
+  }
+}
+
+/* Smooth touch interactions */
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+/* Safe area padding for notched devices */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.safe-area-left {
+  padding-left: env(safe-area-inset-left, 0);
+}
+
+.safe-area-right {
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+/* Responsive visibility */
+@media (max-width: 480px) {
+  .xs\:hidden {
+    display: none;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .sm\:hidden {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .md\:hidden {
+    display: none;
+  }
+}
+
+/* Mobile-friendly carousel/slider fixes */
+@media (max-width: 768px) {
+  .carousel-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    -webkit-scrollbar {
+      display: none;
+    }
+    scrollbar-width: none;
+  }
+  
+  .carousel-slide {
+    scroll-snap-align: center;
+    flex: 0 0 85%;
+  }
+}
+
+/* Fix for fixed positioning on mobile */
+@media (max-width: 768px) {
+  .fixed-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+  }
+}
+
+/* Responsive font sizes for better readability */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* ========================
+   COMPREHENSIVE RESPONSIVE BREAKPOINTS FOR ALL DEVICES
+   ======================== */
+
+/* 
+  Device-specific breakpoints:
+  - xs: 320px (Small Mobile)
+  - sm: 375px (Mobile)
+  - md: 768px (Tablet)
+  - lg: 1024px (Small Laptop/Tablet Landscape)
+  - xl: 1440px (Laptop/Desktop)
+  - 2xl: 1920px (Large Desktop)
+*/
+
+/* Base container with fluid max-width */
+.container-fluid {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 375px) {
+  .container-fluid {
+    max-width: 375px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-fluid {
+    max-width: 768px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-fluid {
+    max-width: 1024px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container-fluid {
+    max-width: 1440px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .container-fluid {
+    max-width: 1920px;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* Fluid typography using clamp() */
+.fluid-text-xs {
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+}
+
+.fluid-text-sm {
+  font-size: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+}
+
+.fluid-text-base {
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+}
+
+.fluid-text-lg {
+  font-size: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
+}
+
+.fluid-text-xl {
+  font-size: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+}
+
+.fluid-text-2xl {
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 1.875rem);
+}
+
+.fluid-text-3xl {
+  font-size: clamp(1.875rem, 1.5rem + 1.875vw, 2.25rem);
+}
+
+.fluid-text-4xl {
+  font-size: clamp(2.25rem, 1.75rem + 2.5vw, 3rem);
+}
+
+.fluid-text-5xl {
+  font-size: clamp(3rem, 2rem + 5vw, 4rem);
+}
+
+/* ========================
+   MOBILE RESPONSIVE (320px - 375px)
+   ======================== */
+
+/* Small mobile - 320px */
+@media (min-width: 320px) and (max-width: 374px) {
+  html {
+    font-size: 12px;
+  }
+  
+  .container-fluid {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+/* Regular mobile - 375px */
+@media (min-width: 375px) and (max-width: 767px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* ========================
+   TABLET RESPONSIVE (768px - 1024px)
+   ======================== */
+
+/* Tablet portrait - 768px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html {
+    font-size: 15px;
+  }
+  
+  .container-fluid {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Tablet landscape / Small Laptop - 1024px */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* ========================
+   DESKTOP RESPONSIVE (1440px+)
+   ======================== */
+
+/* Laptop / Desktop - 1440px */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Large desktop - 1920px+ */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+  
+  .container-fluid {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* ========================
+   RESPONSIVE SPACING UTILITIES
+   ======================== */
+
+/* Fluid spacing using clamp() */
+.fluid-p-1 { padding: clamp(0.25rem, 0.2rem + 0.25vw, 0.5rem); }
+.fluid-p-2 { padding: clamp(0.5rem, 0.4rem + 0.5vw, 1rem); }
+.fluid-p-3 { padding: clamp(0.75rem, 0.6rem + 0.75vw, 1.5rem); }
+.fluid-p-4 { padding: clamp(1rem, 0.8rem + 1vw, 2rem); }
+.fluid-p-6 { padding: clamp(1.5rem, 1.2rem + 1.5vw, 3rem); }
+.fluid-p-8 { padding: clamp(2rem, 1.6rem + 2vw, 4rem); }
+
+.fluid-px-2 { padding-left: clamp(0.5rem, 0.4rem + 0.5vw, 1rem); padding-right: clamp(0.5rem, 0.4rem + 0.5vw, 1rem); }
+.fluid-px-4 { padding-left: clamp(1rem, 0.8rem + 1vw, 2rem); padding-right: clamp(1rem, 0.8rem + 1vw, 2rem); }
+.fluid-px-6 { padding-left: clamp(1.5rem, 1.2rem + 1.5vw, 3rem); padding-right: clamp(1.5rem, 1.2rem + 1.5vw, 3rem); }
+
+.fluid-py-2 { padding-top: clamp(0.5rem, 0.4rem + 0.5vw, 1rem); padding-bottom: clamp(0.5rem, 0.4rem + 0.5vw, 1rem); }
+.fluid-py-4 { padding-top: clamp(1rem, 0.8rem + 1vw, 2rem); padding-bottom: clamp(1rem, 0.8rem + 1vw, 2rem); }
+.fluid-py-8 { padding-top: clamp(2rem, 1.6rem + 2vw, 4rem); padding-bottom: clamp(2rem, 1.6rem + 2vw, 4rem); }
+
+.fluid-m-2 { margin: clamp(0.5rem, 0.4rem + 0.5vw, 1rem); }
+.fluid-m-4 { margin: clamp(1rem, 0.8rem + 1vw, 2rem); }
+.fluid-m-auto { margin-left: auto; margin-right: auto; }
+
+.fluid-mb-2 { margin-bottom: clamp(0.5rem, 0.4rem + 0.5vw, 1rem); }
+.fluid-mb-4 { margin-bottom: clamp(1rem, 0.8rem + 1vw, 2rem); }
+.fluid-mb-6 { margin-bottom: clamp(1.5rem, 1.2rem + 1.5vw, 3rem); }
+.fluid-mb-8 { margin-bottom: clamp(2rem, 1.6rem + 2vw, 4rem); }
+
+.fluid-mt-2 { margin-top: clamp(0.5rem, 0.4rem + 0.5vw, 1rem); }
+.fluid-mt-4 { margin-top: clamp(1rem, 0.8rem + 1vw, 2rem); }
+.fluid-mt-6 { margin-top: clamp(1.5rem, 1.2rem + 1.5vw, 3rem); }
+.fluid-mt-8 { margin-top: clamp(2rem, 1.6rem + 2vw, 4rem); }
+
+.fluid-gap-2 { gap: clamp(0.5rem, 0.4rem + 0.5vw, 1rem); }
+.fluid-gap-4 { gap: clamp(1rem, 0.8rem + 1vw, 2rem); }
+.fluid-gap-6 { gap: clamp(1.5rem, 1.2rem + 1.5vw, 3rem); }
+.fluid-gap-8 { gap: clamp(2rem, 1.6rem + 2vw, 4rem); }
+
+/* ========================
+   RESPONSIVE GRID UTILITIES
+   ======================== */
+
+/* Fluid grid columns */
+.fluid-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.5rem, 0.4rem + 0.5vw, 1rem);
+}
+
+@media (min-width: 375px) {
+  .fluid-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .fluid-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .fluid-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1rem, 0.8rem + 1vw, 2rem);
+  }
+}
+
+@media (min-width: 1440px) {
+  .fluid-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (min-width: 1920px) {
+  .fluid-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* ========================
+   RESPONSIVE FLEX UTILITIES
+   ======================== */
+
+.fluid-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.5rem, 0.4rem + 0.5vw, 1rem);
+}
+
+@media (min-width: 768px) {
+  .fluid-flex {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Center content on mobile, space between on desktop */
+.fluid-flex-between {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 0.4rem + 0.5vw, 1rem);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .fluid-flex-between {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* ========================
+   TOUCH-FRIENDLY SIZES FOR ALL DEVICES
+   ======================== */
+
+/* Minimum touch target size (44px) for all interactive elements */
+button, 
+a, 
+.tap-target,
+input[type="checkbox"],
+input[type="radio"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (min-width: 768px) {
+  button, 
+  a, 
+  .tap-target {
+    min-height: unset;
+    min-width: unset;
+  }
+}
+
+/* Print styles prevention */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
